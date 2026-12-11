@@ -1,0 +1,25 @@
+name: Repository content
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  history:
+    name: Repository content history
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check new Git objects
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+        run: |
+          git show "$BASE:tools/repository-content/requirements.txt" > "$RUNNER_TEMP/repository-content-requirements.txt"
+          python3 -m pip install --target "$RUNNER_TEMP/repository-content-deps" -r "$RUNNER_TEMP/repository-content-requirements.txt"
+          git show "$BASE:tools/repository-content/check.py" > "$RUNNER_TEMP/check-repository-content.py"
+          PYTHONPATH="$RUNNER_TEMP/repository-content-deps" python3 "$RUNNER_TEMP/check-repository-content.py" range "$BASE" "$HEAD_SHA"
