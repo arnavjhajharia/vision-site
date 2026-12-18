@@ -1,0 +1,34 @@
+/* Privacy and Terms pages. Same paper, ink and type as index.html; no colour, no decoration. */
+:root{
+  --bg:#f4f1ea;--ink:#16150f;--soft:#5f5c53;--rule:rgba(22,21,15,.13);
+  --pad:clamp(20px,5vw,64px);--w:1120px;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12110d;--ink:#ece8df;--soft:#a29d91;--rule:rgba(236,232,223,.12)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+.top{max-width:var(--w);margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tfl{font-size:13px;color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tfl:hover{color:inherit}
+.tfl b{font-weight:500;color:var(--ink)}
+.mark{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.015em;text-decoration:none}
+.mark svg{width:22px;height:22px}
+.mark circle{fill:none;stroke:currentColor;stroke-width:5}
+.mark .d{fill:currentColor;stroke:none}
+
+.doc{max-width:40em;margin:0 auto;padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,112px)}
+.doc h1{font-weight:500;font-size:clamp(40px,5.4vw,64px);letter-spacing:-.045em;line-height:1.0}
+.doc .upd{margin-top:14px;font-size:14px;color:var(--soft)}
+.doc h2{margin-top:44px;font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1.2;scroll-margin-top:24px}
+.doc p,.doc ul{margin-top:14px}
+.doc ul{padding-left:1.2em}
+.doc li+li{margin-top:8px}
+.doc b{font-weight:600}
+
+footer{max-width:var(--w);margin:0 auto;border-top:1px solid var(--rule);padding:22px 0 max(28px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
